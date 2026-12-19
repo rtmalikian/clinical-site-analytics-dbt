@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: int_site_activation
+    description: Site activation facts derived only from grounded extractions.
+    columns:
+      - name: site_id
+        tests: [not_null]
+      - name: avg_extraction_confidence
+        tests:
+          - value_in_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+  - name: int_visit_windows
+    description: Visit window compliance calculation.
+    columns:
+      - name: visit_id
+        tests: [unique, not_null]
+      - name: window_compliance
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['In Window', 'Out of Window', 'No Visit']

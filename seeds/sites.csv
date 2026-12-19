@@ -1,0 +1,11 @@
+site_id,site_name,country,region,site_type,principal_investigator
+SITE-001,Northgate Clinical Research Center,United States,North America,Academic Medical Center,Dr. Elena Ruiz
+SITE-002,Harborview Community Clinic,United States,North America,Community Clinic,Dr. James Whitaker
+SITE-003,St. Alden University Hospital,United Kingdom,Europe,Academic Medical Center,Prof. Sarah Linden
+SITE-004,Rhein Valley Research Institute,Germany,Europe,Research Institute,Dr. Tomas Weber
+SITE-005,Maplewood Family Health Centre,Canada,North America,Community Clinic,Dr. Priya Nair
+SITE-006,Sakura General Hospital,Japan,Asia-Pacific,Academic Medical Center,Dr. Kenji Mori
+SITE-007,Andes Medical Center,Chile,Latin America,Academic Medical Center,Dr. Lucia Ferreira
+SITE-008,Cape Town Clinical Trials Unit,South Africa,Africa,Research Institute,Dr. Naledi Khumalo
+SITE-009,Lakeside Oncology Institute,United States,North America,Specialty Institute,Dr. Michael Chen
+SITE-010,Nordic Clinical Research AB,Sweden,Europe,Research Institute,Dr. Ingrid Holm

@@ -1,0 +1,9 @@
+extraction_id,site_id,study_id,field_name,extracted_value,source_snippet_id,grounded,confidence,extractor_version
+EXT-001,SITE-001,STUDY-001,site_status,Activated,SNP-001,true,0.98,local-extractor-v1
+EXT-002,SITE-001,STUDY-001,activation_date,2025-12-15,SNP-001,true,0.97,local-extractor-v1
+EXT-003,SITE-002,STUDY-001,site_status,Activated,SNP-002,true,0.98,local-extractor-v1
+EXT-004,SITE-003,STUDY-001,document_type,Protocol Amendment,SNP-003,true,0.95,local-extractor-v1
+EXT-005,SITE-005,STUDY-004,visit_window_days,4,SNP-005,true,0.93,local-extractor-v1
+EXT-006,SITE-006,STUDY-003,activation_date,2026-01-08,SNP-006,true,0.96,local-extractor-v1
+EXT-007,SITE-009,STUDY-001,document_type,Protocol Amendment,SNP-007,true,0.95,local-extractor-v1
+EXT-008,SITE-010,STUDY-003,site_status,Activated,SNP-008,true,0.98,local-extractor-v1

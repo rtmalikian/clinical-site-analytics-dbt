@@ -1,0 +1,5 @@
+study_id,protocol_number,title,phase,therapeutic_area,sponsor_type
+STUDY-001,ONC-2024-101,Adjuvant therapy in early-stage solid tumors,Phase II,Oncology,Industry
+STUDY-002,CARD-2024-204,Heart failure management with remote monitoring,Phase III,Cardiology,Industry
+STUDY-003,NEURO-2025-310,Novel agent for relapsing multiple sclerosis,Phase II,Neurology,Academic
+STUDY-004,ENDO-2025-412,Continuous glucose monitoring in type 2 diabetes,Phase IV,Endocrinology,Industry

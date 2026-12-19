@@ -1,0 +1,33 @@
+version: 2
+seeds:
+  - name: sites
+    description: Synthetic clinical trial sites.
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+  - name: studies
+    description: Synthetic clinical studies.
+    columns:
+      - name: study_id
+        tests: [unique, not_null]
+  - name: visits
+    description: Synthetic participant visits.
+    columns:
+      - name: visit_id
+        tests: [unique, not_null]
+      - name: site_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('sites')
+                field: site_id
+  - name: documents
+    description: Source documents received from sites.
+    columns:
+      - name: document_id
+        tests: [unique, not_null]
+  - name: ai_extractions
+    description: Grounded AI extractions from source snippets.
+    columns:
+      - name: extraction_id
+        tests: [unique, not_null]

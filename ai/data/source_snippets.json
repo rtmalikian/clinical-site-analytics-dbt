@@ -1,0 +1,98 @@
+[
+  {
+    "snippet_id": "SNP-001",
+    "site_id": "SITE-001",
+    "study_id": "STUDY-001",
+    "text": "Site Activation Letter: Northgate Clinical Research Center is Activated for protocol ONC-2024-101 effective 2025-12-15. All essential documents are on file."
+  },
+  {
+    "snippet_id": "SNP-002",
+    "site_id": "SITE-002",
+    "study_id": "STUDY-001",
+    "text": "Site Activation Letter: Harborview Community Clinic is Activated for protocol ONC-2024-101 effective 2025-12-20."
+  },
+  {
+    "snippet_id": "SNP-003",
+    "site_id": "SITE-003",
+    "study_id": "STUDY-001",
+    "text": "Protocol Amendment notice: Amendment 2 to protocol ONC-2024-101 was issued to St. Alden University Hospital. This Protocol Amendment revises eligibility criteria."
+  },
+  {
+    "snippet_id": "SNP-004",
+    "site_id": "SITE-004",
+    "study_id": "STUDY-002",
+    "text": "Site Activation Letter: Rhein Valley Research Institute is Activated for protocol CARD-2024-204 effective 2025-12-28."
+  },
+  {
+    "snippet_id": "SNP-005",
+    "site_id": "SITE-005",
+    "study_id": "STUDY-004",
+    "text": "Visit Window Memo: For protocol ENDO-2025-412 the visit window is 4 days either side of the scheduled date. Sites must schedule within this window."
+  },
+  {
+    "snippet_id": "SNP-006",
+    "site_id": "SITE-006",
+    "study_id": "STUDY-003",
+    "text": "Site Activation Letter: Sakura General Hospital is Activated for protocol NEURO-2025-310 effective 2026-01-08."
+  },
+  {
+    "snippet_id": "SNP-007",
+    "site_id": "SITE-009",
+    "study_id": "STUDY-001",
+    "text": "Protocol Amendment notice: Amendment 3 to protocol ONC-2024-101. This Protocol Amendment updates the Week 16 assessment schedule."
+  },
+  {
+    "snippet_id": "SNP-008",
+    "site_id": "SITE-010",
+    "study_id": "STUDY-003",
+    "text": "Site Activation Letter: Nordic Clinical Research AB is Activated for protocol NEURO-2025-310 effective 2026-01-30."
+  },
+  {
+    "snippet_id": "SNP-009",
+    "site_id": "SITE-007",
+    "study_id": "STUDY-002",
+    "text": "Site Activation Letter: Andes Medical Center is Activated for protocol CARD-2024-204 effective 2026-02-01."
+  },
+  {
+    "snippet_id": "SNP-010",
+    "site_id": "SITE-008",
+    "study_id": "STUDY-004",
+    "text": "Visit Window Memo: For protocol ENDO-2025-412 the visit window is 4 days either side of the scheduled date at Cape Town Clinical Trials Unit."
+  },
+  {
+    "snippet_id": "SNP-011",
+    "site_id": "SITE-003",
+    "study_id": "STUDY-003",
+    "text": "Site status update: St. Alden University Hospital remains Pending Activation for protocol NEURO-2025-310 pending pharmacy sign-off."
+  },
+  {
+    "snippet_id": "SNP-012",
+    "site_id": "SITE-002",
+    "study_id": "STUDY-002",
+    "text": "Visit Window Memo: For protocol CARD-2024-204 the visit window is 5 days either side of the scheduled date."
+  },
+  {
+    "snippet_id": "SNP-013",
+    "site_id": "SITE-004",
+    "study_id": "STUDY-001",
+    "text": "Site Activation Letter: Rhein Valley Research Institute is Activated for protocol ONC-2024-101 effective 2026-03-18."
+  },
+  {
+    "snippet_id": "SNP-014",
+    "site_id": "SITE-006",
+    "study_id": "STUDY-003",
+    "text": "Visit Window Memo: For protocol NEURO-2025-310 the visit window is 7 days either side of the scheduled date for Week 12 visits."
+  },
+  {
+    "snippet_id": "SNP-015",
+    "site_id": "SITE-005",
+    "study_id": "STUDY-004",
+    "text": "Site Activation Letter: Maplewood Family Health Centre is Activated for protocol ENDO-2025-412 effective 2026-02-02."
+  },
+  {
+    "snippet_id": "SNP-016",
+    "site_id": "SITE-008",
+    "study_id": "STUDY-004",
+    "text": "Site Activation Letter: Cape Town Clinical Trials Unit is Activated for protocol ENDO-2025-412 effective 2026-02-25."
+  }
+]

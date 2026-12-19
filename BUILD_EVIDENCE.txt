@@ -1,0 +1,235 @@
+BUILD EVIDENCE - clinical-site-analytics-dbt
+Generated: local verification run (dbt build + pytest + AI pipeline)
+
+=== dbt --version ===
+Core:
+  - installed: 1.12.8
+  - latest:    1.12.8 - Up to date!
+
+Plugins:
+  - duckdb: 1.12.0 - Up to date!
+
+
+16:56:38  dbt v2 is available, and is the default for new installations. This is dbt Core v1.
+          New project - install v2: https://docs.getdbt.com/docs/local/install-dbt?utm_source=dbt-cli
+          Existing v1 project - upgrade guide: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?utm_source=dbt-cli
+
+=== AI PIPELINE: .venv/bin/python scripts/run_ai_pipeline.py ===
+Retrieval demo top hit: SNP-006 (score 0.2805)
+Accepted: 38  Review: 0  Rejected: 0  PHI-blocked: 0
+Eval: precision=1.0 recall=1.0 f1=1.0 grounding=1.0 passed=True
+
+=== EVAL: .venv/bin/python scripts/run_ai_pipeline.py --eval ===
+{
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "grounding_rate": 1.0,
+  "tp": 38,
+  "fp": 0,
+  "fn": 0,
+  "per_field": {
+    "activation_date": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "document_type": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "site_status": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "visit_window_days": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "grounding_rate": 1.0
+  },
+  "passed": true
+}
+
+=== PYTEST: .venv/bin/python -m pytest -v ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/work/clinical-site-analytics-dbt/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/work/clinical-site-analytics-dbt
+configfile: pytest.ini
+testpaths: tests_ai
+collecting ... collected 17 items
+
+tests_ai/test_audit.py::test_audit_log_records_run PASSED                [  5%]
+tests_ai/test_eval.py::test_eval_thresholds_enforced PASSED              [ 11%]
+tests_ai/test_eval.py::test_eval_reports_per_field PASSED                [ 17%]
+tests_ai/test_extractor.py::test_extracts_grounded_activation_fields PASSED [ 23%]
+tests_ai/test_extractor.py::test_extracts_visit_window PASSED            [ 29%]
+tests_ai/test_extractor.py::test_grounding_rejects_value_not_in_source PASSED [ 35%]
+tests_ai/test_extractor.py::test_grounding_accepts_normalized_match PASSED [ 41%]
+tests_ai/test_extractor.py::test_every_accepted_field_is_grounded PASSED [ 47%]
+tests_ai/test_guardrails.py::test_missing_citation_rejected PASSED       [ 52%]
+tests_ai/test_guardrails.py::test_ungrounded_routed_to_review PASSED     [ 58%]
+tests_ai/test_guardrails.py::test_low_confidence_routed_to_review PASSED [ 64%]
+tests_ai/test_guardrails.py::test_grounded_high_confidence_accepted PASSED [ 70%]
+tests_ai/test_guardrails.py::test_phi_patterns_blocked PASSED            [ 76%]
+tests_ai/test_retrieval.py::test_retrieval_returns_cited_results PASSED  [ 82%]
+tests_ai/test_retrieval.py::test_retrieval_activation_query PASSED       [ 88%]
+tests_ai/test_review_feedback.py::test_review_queue_routing_and_write PASSED [ 94%]
+tests_ai/test_review_feedback.py::test_feedback_learning_changes_behaviour PASSED [100%]
+
+============================== 17 passed in 0.07s ==============================
+
+=== DBT BUILD: DBT_PROFILES_DIR=. .venv/bin/dbt build ===
+16:55:07  Running with dbt=1.12.8
+16:55:07  Registered adapter: duckdb=1.12.0
+16:55:08  Found 11 models, 46 data tests, 5 seeds, 5 metrics, 532 macros, 1 semantic model
+16:55:08  
+16:55:08  Concurrency: 4 threads (target='dev')
+16:55:08  
+16:55:08  1 of 62 START sql table model main.metricflow_time_spine ....................... [RUN]
+16:55:08  2 of 62 START seed file main.ai_extractions .................................... [RUN]
+16:55:08  3 of 62 START seed file main.documents ......................................... [RUN]
+16:55:08  4 of 62 START seed file main.sites ............................................. [RUN]
+16:55:08  2 of 62 OK loaded seed file main.ai_extractions ................................ [INSERT 8 in 0.23s]
+16:55:08  5 of 62 START seed file main.studies ........................................... [RUN]
+16:55:08  3 of 62 OK loaded seed file main.documents ..................................... [INSERT 10 in 0.24s]
+16:55:08  6 of 62 START seed file main.visits ............................................ [RUN]
+16:55:08  4 of 62 OK loaded seed file main.sites ......................................... [INSERT 10 in 0.26s]
+16:55:08  7 of 62 START test not_null_ai_extractions_extraction_id ....................... [RUN]
+16:55:08  1 of 62 OK created sql table model main.metricflow_time_spine .................. [OK 1095 in 0.29s]
+16:55:08  8 of 62 START test unique_ai_extractions_extraction_id ......................... [RUN]
+16:55:08  5 of 62 OK loaded seed file main.studies ....................................... [INSERT 4 in 0.09s]
+16:55:08  9 of 62 START test not_null_documents_document_id .............................. [RUN]
+16:55:08  6 of 62 OK loaded seed file main.visits ........................................ [INSERT 20 in 0.10s]
+16:55:09  10 of 62 START test unique_documents_document_id ............................... [RUN]
+16:55:09  7 of 62 PASS not_null_ai_extractions_extraction_id ............................. [PASS in 0.08s]
+16:55:09  11 of 62 START test not_null_sites_site_id ..................................... [RUN]
+16:55:09  8 of 62 PASS unique_ai_extractions_extraction_id ............................... [PASS in 0.05s]
+16:55:09  12 of 62 START test unique_sites_site_id ....................................... [RUN]
+16:55:09  9 of 62 PASS not_null_documents_document_id .................................... [PASS in 0.06s]
+16:55:09  13 of 62 START test not_null_studies_study_id .................................. [RUN]
+16:55:09  10 of 62 PASS unique_documents_document_id ..................................... [PASS in 0.06s]
+16:55:09  14 of 62 START test unique_studies_study_id .................................... [RUN]
+16:55:09  11 of 62 PASS not_null_sites_site_id ........................................... [PASS in 0.05s]
+16:55:09  15 of 62 START test not_null_visits_visit_id ................................... [RUN]
+16:55:09  12 of 62 PASS unique_sites_site_id ............................................. [PASS in 0.05s]
+16:55:09  16 of 62 START test relationships_visits_site_id__site_id__ref_sites_ .......... [RUN]
+16:55:09  13 of 62 PASS not_null_studies_study_id ........................................ [PASS in 0.16s]
+16:55:09  17 of 62 START test unique_visits_visit_id ..................................... [RUN]
+16:55:09  14 of 62 PASS unique_studies_study_id .......................................... [PASS in 0.15s]
+16:55:09  18 of 62 START sql view model main.stg_ai_extractions .......................... [RUN]
+16:55:09  15 of 62 PASS not_null_visits_visit_id ......................................... [PASS in 0.15s]
+16:55:09  19 of 62 START sql view model main.stg_documents ............................... [RUN]
+16:55:09  16 of 62 PASS relationships_visits_site_id__site_id__ref_sites_ ................ [PASS in 0.16s]
+16:55:09  20 of 62 START sql view model main.stg_sites ................................... [RUN]
+16:55:09  17 of 62 PASS unique_visits_visit_id ........................................... [PASS in 0.06s]
+16:55:09  21 of 62 START sql view model main.stg_studies ................................. [RUN]
+16:55:09  18 of 62 OK created sql view model main.stg_ai_extractions ..................... [OK in 0.13s]
+16:55:09  22 of 62 START sql view model main.stg_visits .................................. [RUN]
+16:55:09  20 of 62 OK created sql view model main.stg_sites .............................. [OK in 0.11s]
+16:55:09  23 of 62 START test accepted_values_stg_ai_extractions_field_name__site_status__activation_date__visit_window_days__document_type  [RUN]
+16:55:09  19 of 62 OK created sql view model main.stg_documents .......................... [OK in 0.16s]
+16:55:09  21 of 62 OK created sql view model main.stg_studies ............................ [OK in 0.12s]
+16:55:09  24 of 62 START test assert_grounded_extractions_have_citations ................. [RUN]
+16:55:09  25 of 62 START test not_null_stg_ai_extractions_extraction_id .................. [RUN]
+16:55:09  25 of 62 PASS not_null_stg_ai_extractions_extraction_id ........................ [PASS in 0.03s]
+16:55:09  24 of 62 PASS assert_grounded_extractions_have_citations ....................... [PASS in 0.04s]
+16:55:09  26 of 62 START test unique_stg_ai_extractions_extraction_id .................... [RUN]
+16:55:09  27 of 62 START test value_in_range_stg_ai_extractions_confidence__1__0 ......... [RUN]
+16:55:09  23 of 62 PASS accepted_values_stg_ai_extractions_field_name__site_status__activation_date__visit_window_days__document_type  [PASS in 0.09s]
+16:55:09  22 of 62 OK created sql view model main.stg_visits ............................. [OK in 0.11s]
+16:55:09  28 of 62 START test not_null_stg_sites_country ................................. [RUN]
+16:55:09  29 of 62 START test not_null_stg_sites_site_id ................................. [RUN]
+16:55:09  27 of 62 PASS value_in_range_stg_ai_extractions_confidence__1__0 ............... [PASS in 0.05s]
+16:55:09  26 of 62 PASS unique_stg_ai_extractions_extraction_id .......................... [PASS in 0.06s]
+16:55:09  30 of 62 START test unique_stg_sites_site_id ................................... [RUN]
+16:55:09  31 of 62 START test not_null_stg_documents_document_id ......................... [RUN]
+16:55:09  28 of 62 PASS not_null_stg_sites_country ....................................... [PASS in 0.04s]
+16:55:09  29 of 62 PASS not_null_stg_sites_site_id ....................................... [PASS in 0.04s]
+16:55:09  32 of 62 START test relationships_stg_documents_site_id__site_id__ref_stg_sites_  [RUN]
+16:55:09  33 of 62 START test unique_stg_documents_document_id ........................... [RUN]
+16:55:09  31 of 62 PASS not_null_stg_documents_document_id ............................... [PASS in 0.05s]
+16:55:09  30 of 62 PASS unique_stg_sites_site_id ......................................... [PASS in 0.06s]
+16:55:09  32 of 62 PASS relationships_stg_documents_site_id__site_id__ref_stg_sites_ ..... [PASS in 0.04s]
+16:55:09  34 of 62 START test accepted_values_stg_studies_phase__Phase_II__Phase_III__Phase_IV  [RUN]
+16:55:09  35 of 62 START test not_null_stg_studies_study_id .............................. [RUN]
+16:55:09  36 of 62 START test unique_stg_studies_study_id ................................ [RUN]
+16:55:09  33 of 62 PASS unique_stg_documents_document_id ................................. [PASS in 0.04s]
+16:55:09  37 of 62 START test assert_no_completed_visit_without_actual_date .............. [RUN]
+16:55:09  35 of 62 PASS not_null_stg_studies_study_id .................................... [PASS in 0.05s]
+16:55:09  34 of 62 PASS accepted_values_stg_studies_phase__Phase_II__Phase_III__Phase_IV . [PASS in 0.06s]
+16:55:09  37 of 62 PASS assert_no_completed_visit_without_actual_date .................... [PASS in 0.03s]
+16:55:09  36 of 62 PASS unique_stg_studies_study_id ...................................... [PASS in 0.06s]
+16:55:09  38 of 62 START test not_null_stg_visits_site_id ................................ [RUN]
+16:55:09  39 of 62 START test not_null_stg_visits_visit_id ............................... [RUN]
+16:55:09  40 of 62 START test relationships_stg_visits_site_id__site_id__ref_stg_sites_ .. [RUN]
+16:55:09  41 of 62 START test relationships_stg_visits_study_id__study_id__ref_stg_studies_  [RUN]
+16:55:09  39 of 62 PASS not_null_stg_visits_visit_id ..................................... [PASS in 0.05s]
+16:55:09  38 of 62 PASS not_null_stg_visits_site_id ...................................... [PASS in 0.06s]
+16:55:09  42 of 62 START test unique_stg_visits_visit_id ................................. [RUN]
+16:55:09  40 of 62 PASS relationships_stg_visits_site_id__site_id__ref_stg_sites_ ........ [PASS in 0.06s]
+16:55:09  41 of 62 PASS relationships_stg_visits_study_id__study_id__ref_stg_studies_ .... [PASS in 0.06s]
+16:55:09  43 of 62 START test value_in_range_stg_visits_window_days__30__0 ............... [RUN]
+16:55:09  44 of 62 START sql view model main.int_site_activation ......................... [RUN]
+16:55:09  42 of 62 PASS unique_stg_visits_visit_id ....................................... [PASS in 0.03s]
+16:55:09  43 of 62 PASS value_in_range_stg_visits_window_days__30__0 ..................... [PASS in 0.03s]
+16:55:09  45 of 62 START sql table model main.dim_sites .................................. [RUN]
+16:55:09  46 of 62 START sql view model main.int_visit_windows ........................... [RUN]
+16:55:09  44 of 62 OK created sql view model main.int_site_activation .................... [OK in 0.08s]
+16:55:09  47 of 62 START test assert_activation_before_first_visit ....................... [RUN]
+16:55:09  48 of 62 START test not_null_int_site_activation_site_id ....................... [RUN]
+16:55:09  46 of 62 OK created sql view model main.int_visit_windows ...................... [OK in 0.07s]
+16:55:09  49 of 62 START test value_in_range_int_site_activation_avg_extraction_confidence__1__0  [RUN]
+16:55:09  48 of 62 PASS not_null_int_site_activation_site_id ............................. [PASS in 0.04s]
+16:55:09  47 of 62 PASS assert_activation_before_first_visit ............................. [PASS in 0.04s]
+16:55:09  45 of 62 OK created sql table model main.dim_sites ............................. [OK 10 in 0.09s]
+16:55:09  50 of 62 START test accepted_values_int_visit_windows_window_compliance__In_Window__Out_of_Window__No_Visit  [RUN]
+16:55:09  51 of 62 START test not_null_int_visit_windows_visit_id ........................ [RUN]
+16:55:09  52 of 62 START test unique_int_visit_windows_visit_id .......................... [RUN]
+16:55:09  49 of 62 PASS value_in_range_int_site_activation_avg_extraction_confidence__1__0  [PASS in 0.06s]
+16:55:09  53 of 62 START test not_null_dim_sites_site_id ................................. [RUN]
+16:55:09  51 of 62 PASS not_null_int_visit_windows_visit_id .............................. [PASS in 0.06s]
+16:55:09  50 of 62 PASS accepted_values_int_visit_windows_window_compliance__In_Window__Out_of_Window__No_Visit  [PASS in 0.06s]
+16:55:09  52 of 62 PASS unique_int_visit_windows_visit_id ................................ [PASS in 0.06s]
+16:55:09  54 of 62 START test unique_dim_sites_site_id ................................... [RUN]
+16:55:09  55 of 62 START sql table model main.fct_site_operations ........................ [RUN]
+16:55:09  53 of 62 PASS not_null_dim_sites_site_id ....................................... [PASS in 0.06s]
+16:55:09  54 of 62 PASS unique_dim_sites_site_id ......................................... [PASS in 0.03s]
+16:55:09  55 of 62 OK created sql table model main.fct_site_operations ................... [OK 20 in 0.07s]
+16:55:09  56 of 62 START test not_null_fct_site_operations_visit_id ...................... [RUN]
+16:55:09  57 of 62 START test relationships_fct_site_operations_site_id__site_id__ref_dim_sites_  [RUN]
+16:55:09  58 of 62 START test unique_fct_site_operations_visit_id ........................ [RUN]
+16:55:10  56 of 62 PASS not_null_fct_site_operations_visit_id ............................ [PASS in 0.04s]
+16:55:10  57 of 62 PASS relationships_fct_site_operations_site_id__site_id__ref_dim_sites_  [PASS in 0.04s]
+16:55:10  58 of 62 PASS unique_fct_site_operations_visit_id .............................. [PASS in 0.04s]
+16:55:10  59 of 62 START sql table model main.metrics_site_performance ................... [RUN]
+16:55:10  59 of 62 OK created sql table model main.metrics_site_performance .............. [OK 10 in 0.05s]
+16:55:10  60 of 62 START test not_null_metrics_site_performance_site_id .................. [RUN]
+16:55:10  61 of 62 START test unique_metrics_site_performance_site_id .................... [RUN]
+16:55:10  62 of 62 START test value_in_range_metrics_site_performance_in_window_pct__100__0  [RUN]
+16:55:10  60 of 62 PASS not_null_metrics_site_performance_site_id ........................ [PASS in 0.06s]
+16:55:10  61 of 62 PASS unique_metrics_site_performance_site_id .......................... [PASS in 0.06s]
+16:55:10  62 of 62 PASS value_in_range_metrics_site_performance_in_window_pct__100__0 .... [PASS in 0.06s]
+16:55:10  
+16:55:10  Finished running 5 seeds, 4 table models, 46 data tests, 7 view models in 0 hours 0 minutes and 1.94 seconds (1.94s).
+16:55:10  
+16:55:10  Completed successfully
+16:55:10  
+16:55:10  Done. PASS=62 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=62
+EXIT=0

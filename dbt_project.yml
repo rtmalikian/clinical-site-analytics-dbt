@@ -1,0 +1,21 @@
+name: 'clinical_site_analytics'
+version: '1.0.0'
+config-version: 2
+profile: 'clinical_site_analytics'
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+models:
+  clinical_site_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+seeds:
+  clinical_site_analytics:
+    +quote_columns: false

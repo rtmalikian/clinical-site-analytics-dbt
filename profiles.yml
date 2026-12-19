@@ -1,0 +1,7 @@
+clinical_site_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: clinical_site_analytics.duckdb
+      threads: 4

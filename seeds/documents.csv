@@ -1,0 +1,11 @@
+document_id,site_id,study_id,document_type,received_date,source_snippet_id
+DOC-001,SITE-001,STUDY-001,Site Activation Letter,2025-12-15,SNP-001
+DOC-002,SITE-002,STUDY-001,Site Activation Letter,2025-12-20,SNP-002
+DOC-003,SITE-003,STUDY-001,Protocol Amendment,2026-01-10,SNP-003
+DOC-004,SITE-004,STUDY-002,Site Activation Letter,2025-12-28,SNP-004
+DOC-005,SITE-005,STUDY-004,Visit Window Memo,2026-01-25,SNP-005
+DOC-006,SITE-006,STUDY-003,Site Activation Letter,2026-01-08,SNP-006
+DOC-007,SITE-009,STUDY-001,Protocol Amendment,2026-02-14,SNP-007
+DOC-008,SITE-010,STUDY-003,Site Activation Letter,2026-01-30,SNP-008
+DOC-009,SITE-007,STUDY-002,Site Activation Letter,2026-02-01,SNP-009
+DOC-010,SITE-008,STUDY-004,Visit Window Memo,2026-02-20,SNP-010

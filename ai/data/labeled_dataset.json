@@ -1,0 +1,120 @@
+[
+  {
+    "snippet_id": "SNP-001",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2025-12-15",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-002",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2025-12-20",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-003",
+    "expected": {
+      "document_type": "Protocol Amendment"
+    }
+  },
+  {
+    "snippet_id": "SNP-004",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2025-12-28",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-005",
+    "expected": {
+      "visit_window_days": 4,
+      "document_type": "Visit Window Memo"
+    }
+  },
+  {
+    "snippet_id": "SNP-006",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2026-01-08",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-007",
+    "expected": {
+      "document_type": "Protocol Amendment"
+    }
+  },
+  {
+    "snippet_id": "SNP-008",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2026-01-30",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-009",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2026-02-01",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-010",
+    "expected": {
+      "visit_window_days": 4,
+      "document_type": "Visit Window Memo"
+    }
+  },
+  {
+    "snippet_id": "SNP-011",
+    "expected": {
+      "site_status": "Pending Activation"
+    }
+  },
+  {
+    "snippet_id": "SNP-012",
+    "expected": {
+      "visit_window_days": 5,
+      "document_type": "Visit Window Memo"
+    }
+  },
+  {
+    "snippet_id": "SNP-013",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2026-03-18",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-014",
+    "expected": {
+      "visit_window_days": 7,
+      "document_type": "Visit Window Memo"
+    }
+  },
+  {
+    "snippet_id": "SNP-015",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2026-02-02",
+      "document_type": "Site Activation Letter"
+    }
+  },
+  {
+    "snippet_id": "SNP-016",
+    "expected": {
+      "site_status": "Activated",
+      "activation_date": "2026-02-25",
+      "document_type": "Site Activation Letter"
+    }
+  }
+]

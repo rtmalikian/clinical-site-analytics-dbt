@@ -1,0 +1,82 @@
+version: 2
+metrics:
+  - name: total_visits
+    label: Total Visits
+    type: simple
+    description: Count of all scheduled visits.
+    type_params:
+      measure: visit_count
+  - name: in_window_visit_count
+    label: In-Window Visits
+    type: simple
+    description: Visits occurring within the protocol window.
+    type_params:
+      measure: in_window_visits
+  - name: completed_visit_count
+    label: Completed Visits
+    type: simple
+    description: Visits with status Completed.
+    type_params:
+      measure: completed_visits
+  - name: in_window_rate
+    label: In-Window Visit Rate
+    type: ratio
+    description: Share of completed visits occurring within the protocol window.
+    type_params:
+      numerator: in_window_visit_count
+      denominator: completed_visit_count
+  - name: avg_deviation_days
+    label: Average Deviation Days
+    type: simple
+    description: Mean absolute deviation between scheduled and actual visit dates.
+    type_params:
+      measure: deviation_days_avg
+semantic_models:
+  - name: site_operations
+    description: Semantic model over the site operations fact table.
+    model: ref('fct_site_operations')
+    defaults:
+      agg_time_dimension: scheduled_date
+    entities:
+      - name: visit
+        type: primary
+        expr: visit_id
+      - name: site
+        type: foreign
+        expr: site_id
+    measures:
+      - name: visit_count
+        agg: count
+        expr: visit_id
+        agg_time_dimension: scheduled_date
+      - name: in_window_visits
+        agg: sum
+        expr: case when window_compliance = 'In Window' then 1 else 0 end
+        agg_time_dimension: scheduled_date
+      - name: completed_visits
+        agg: sum
+        expr: case when visit_status = 'Completed' then 1 else 0 end
+        agg_time_dimension: scheduled_date
+      - name: deviation_days_avg
+        agg: average
+        expr: deviation_days
+        agg_time_dimension: scheduled_date
+    dimensions:
+      - name: scheduled_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: site_id
+        type: categorical
+      - name: visit_type
+        type: categorical
+      - name: window_compliance
+        type: categorical
+models:
+  - name: metricflow_time_spine
+    description: Daily time spine required by the semantic layer.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day

@@ -1,0 +1,70 @@
+version: 2
+models:
+  - name: stg_sites
+    description: Cleaned site dimension source.
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+      - name: country
+        tests: [not_null]
+  - name: stg_studies
+    description: Cleaned study source.
+    columns:
+      - name: study_id
+        tests: [unique, not_null]
+      - name: phase
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Phase II', 'Phase III', 'Phase IV']
+  - name: stg_visits
+    description: Cleaned visits with typed dates.
+    columns:
+      - name: visit_id
+        tests: [unique, not_null]
+      - name: site_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_sites')
+                field: site_id
+      - name: study_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_studies')
+                field: study_id
+      - name: window_days
+        tests:
+          - value_in_range:
+              arguments:
+                min_value: 0
+                max_value: 30
+  - name: stg_documents
+    description: Cleaned document registry.
+    columns:
+      - name: document_id
+        tests: [unique, not_null]
+      - name: site_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sites')
+                field: site_id
+  - name: stg_ai_extractions
+    description: Grounded AI extractions. Only grounded rows flow downstream.
+    columns:
+      - name: extraction_id
+        tests: [unique, not_null]
+      - name: confidence
+        tests:
+          - value_in_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: field_name
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['site_status', 'activation_date', 'visit_window_days', 'document_type']

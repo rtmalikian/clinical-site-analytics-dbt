@@ -1,0 +1,29 @@
+version: 2
+models:
+  - name: dim_sites
+    description: Site dimension with activity counts.
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+  - name: fct_site_operations
+    description: Visit-level site operations fact table.
+    columns:
+      - name: visit_id
+        tests: [unique, not_null]
+      - name: site_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sites')
+                field: site_id
+  - name: metrics_site_performance
+    description: Semantic-layer-style site performance metrics mart.
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+      - name: in_window_pct
+        tests:
+          - value_in_range:
+              arguments:
+                min_value: 0
+                max_value: 100
